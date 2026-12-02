@@ -1,5 +1,10 @@
 # Voiceprint to Skill｜我创造 · AI 创作风格蒸馏
 
+**Writing-style analysis → reusable Agent Skills.** Convert your own or properly authorized writing samples into structured, reusable writing rules, without publishing private source material.
+
+[合成体验样例（无需真人语料）](examples/authorized-sample.md) · [安装](#安装) · [Skill 入口](SKILL.md)
+
+
 **联系作者：微信 `ysy985221`｜邮箱 [2354724714@qq.com](mailto:2354724714@qq.com)。**
 
 > **我可以帮你做写作 Skill 蒸馏，也可以代做字幕采集和语料整理。**
@@ -180,3 +185,5 @@ voiceprint-to-skill/
 第三方原有贡献仍按各自许可授权，本项目不能取消这些权利。来源、改写范围和原许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。本项目许可也不授权使用他人的语料或个人信息。
 
 当前发行：v1.18.1 · 2026-10-02。
+
+如果这个开源流程对你的写作或 Skill 制作有帮助，欢迎 Star 收藏；请只用自写或脱敏示例在 [Issues](https://github.com/jsksjosk199-lang/voiceprint-to-skill/issues) 反馈问题。
