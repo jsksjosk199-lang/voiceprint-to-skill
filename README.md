@@ -164,6 +164,8 @@ voiceprint-to-skill/
 
 **委托服务按素材规模、交付范围和定制需求单独报价。开源项目仍可免费使用、商用和二次开发。**
 
+也可通过 [GitHub 合作需求表单](https://github.com/jsksjosk199-lang/jsksjosk199-lang/issues/new?template=collaboration.yml) 先说明非敏感的工作流程和交付目标。请不要在公开 Issue 提交私人语料、客户文件、账号信息或联系方式；报价与交付安排仍需另行沟通。
+
 **添加微信 `ysy985221`，备注「Skill 定制」；或发送需求到 [2354724714@qq.com](mailto:2354724714@qq.com)。我会先评估素材范围与需求，再沟通报价和交付安排。**
 
 ## 许可与联系
