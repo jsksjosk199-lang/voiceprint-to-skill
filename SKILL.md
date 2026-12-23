@@ -50,7 +50,7 @@ description: 将调用者有权使用的字幕、文案、文章等真实文本�
 
 建立文件清单，排除空文件、摘要和重复项。统计句长、人称、语气词、标点、连接词与短语频次；记录单位、分母、切句口径和材料类型。
 
-- 基础统计参考 [references/template-stat-script.py](references/template-stat-script.py)，按真实语料调整词表。
+- 用 [统计模板](references/template-stat-script.py) 时，先加 `--counts-only` 核对数量。需要确认重复来源时，用 `--list-files` 在本地核对文件名。脚本按整篇正文行比较副本，保留篇内重复。摘要只按明确标记识别，仍需人工复核未标注的材料。按真实语料调整词表。
 - 大语料按主题扫描、分批精读，参考 [references/template-corpus-scan.md](references/template-corpus-scan.md)。只有当前任务允许并行时才委派，写清每批输入与处理回执。
 - 开头结尾通过结构锚点提取，参考 [references/template-opening-corpus.md](references/template-opening-corpus.md)。完整摘录只留在本地私有工作区。
 - 表达中的稳定选择与场景变化分开整理：如称呼、立场与价值偏好相对稳定，正式程度和情绪力度随场景变化。

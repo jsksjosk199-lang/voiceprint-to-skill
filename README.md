@@ -2,7 +2,7 @@
 
 **Writing-style analysis → reusable Agent Skills.** Convert your own or properly authorized writing samples into structured, reusable writing rules, without publishing private source material.
 
-[合成体验样例（无需真人语料）](examples/authorized-sample.md) · [安装](#安装) · [Skill 入口](SKILL.md)
+[试算六份虚构稿件](#先核对语料) · [合成写作样例](examples/authorized-sample.md) · [安装](#安装) · [Skill 入口](SKILL.md)
 
 
 **联系作者：微信 `ysy985221`｜邮箱 [2354724714@qq.com](mailto:2354724714@qq.com)。**
@@ -86,13 +86,41 @@ Codex 用户可将安装目录改为 `~/.codex/skills/voiceprint-to-skill`。其
 
 ## 辅助工具
 
-在安装目录运行统计工具，输入与统计结果都保存在自己的私有工作区：
+### 先核对语料
+
+**六份文件中，哪些算独立正文？** 在仓库根目录或技能目录运行下列命令。需要 Python 3.9 或更高版本，只用标准库。演示使用内置的虚构稿件，无需安装 Skill 或准备个人资料。
+
+```sh
+python -X utf8 references/template-stat-script.py --demo --counts-only
+```
+
+你会看到 `txt_entries` 为 6，`included_files` 为 2，`body_lines` 为 5，`chinese_chars` 为 30。说明文件、摘要、空白文件和重复稿各排除一份。换成 `--demo --list-files` 可以看到哪份稿件与哪份重复。
+
+再运行 `python -X utf8 references/template-stat-script.py --demo`。讲解稿和它的副本里都有“大家”，统计结果只记一次。同一篇里“记得检查。”出现两次，两个“记得”都保留。
+
+使用真实材料时，将目录换成自己的本地路径。先核对数量，再决定是否查看文件清单和表达分析。
 
 ```powershell
+python -X utf8 references/template-stat-script.py "自己的私有语料目录" --counts-only
+python -X utf8 references/template-stat-script.py "自己的私有语料目录" --list-files
 python -X utf8 references/template-stat-script.py "自己的私有语料目录"
 ```
 
-仅统计该目录第一层的 `.txt` 正文行，自动过滤常见字幕元信息；每行是一个统计单元，不自动按标点切句。空语料会给出失败原因；没有中文时不计算中文密度。
+| 输出方式 | 可以看到什么 |
+| --- | --- |
+| `--counts-only` | 汇总数量的 JSON，省略文件名、正文和短语 |
+| `--list-files` | 包含文件名、排除原因和重复来源的 JSON，留在本地核对 |
+| 默认报告 | 口头禅、行首、常见短语等表达统计，可能出现原文片段 |
+
+统计只读第一层 `.txt`，跳过文件名含 `readme` 的文件和符号链接。先去掉空行、常见字幕元信息、分隔线和行首尾空白。按剩余行逐行比较，顺序、断行或标点不同就分别计入。完全相同的正文默认只计第一份。确认是不同场次的独立发言时，可以加 `--keep-duplicates`。
+
+标注摘要时，可在正文前单独写一行 `材料类型：摘要` 或 `语料类型：摘要`。命名为 `摘要.txt`、`summary.txt` 或以 `.摘要.txt`、`.summary.txt` 结尾的文件也会被跳过。文件名里提到“摘要”不足以判定内容。未标注的摘要、改写和相似稿件仍需手动辨别。
+
+每条正文行是一个统计单元，不自动按标点切句。没有中文时不计算中文密度。没有可用正文时，清单和数量模式仍会输出 JSON，退出码为 1。读取失败时停止，避免把不完整数据当作总数。脚本只打印结果，不写入原目录。
+
+在仓库根目录运行 `python -m unittest discover -s tests -v` 可以复核[虚构样例与边界测试](tests/test_corpus_stats.py)。
+
+### 同步项目副本
 
 检查项目级副本，默认不修改文件；确认路径和差异后，加 `--sync` 同步：
 
