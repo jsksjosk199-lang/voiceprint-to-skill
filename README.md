@@ -2,8 +2,9 @@
 
 **Writing-style analysis → reusable Agent Skills.** Convert your own or properly authorized writing samples into structured, reusable writing rules, without publishing private source material.
 
-[试算六份虚构稿件](#先核对语料) · [合成写作样例](examples/authorized-sample.md) · [安装](#安装) · [Skill 入口](SKILL.md)
+[**Try a fictional brief · 用虚构通知试写**](examples/print-studio.md) · [Free on Agensi · 免费版](https://www.agensi.io/skills/writing-style-guide-from-your-own-samples) · [试算六份虚构稿件](#先核对语料) · [合成写作样例](examples/authorized-sample.md) · [安装](#安装) · [Skill 入口](SKILL.md)
 
+先用三条虚构通知试一次。新任务改了领取时间和地点，看看写作规则能不能保留，旧通知的细节会不会混进来。全程无需提供自己的稿件。
 
 **联系作者：微信 `ysy985221`｜邮箱 [2354724714@qq.com](mailto:2354724714@qq.com)。**
 
@@ -45,6 +46,12 @@
 完整步骤见 [SKILL.md](SKILL.md)。
 
 ## 安装
+
+### Agensi 免费版
+
+[Writing Style Guide from Your Own Samples](https://www.agensi.io/skills/writing-style-guide-from-your-own-samples) includes a bilingual writing exercise and an optional Python helper for UTF-8 text files. The GitHub version also includes project sync instructions and tools.
+
+在平台版中可以直接粘贴虚构样例。可选脚本只读所选文件夹第一层的 UTF-8 TXT。需要同步项目副本时，请使用本仓库版本。两种版本都处理文字和经授权的转写稿。
 
 ### Skills CLI
 
